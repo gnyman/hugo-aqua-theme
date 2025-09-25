@@ -1778,6 +1778,211 @@ img + em {
     }
 }
 
+/* Split View Layout for Index Page - Mail.app style */
+.inbox-split-view {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: calc(100vh - 200px);
+    background: #ffffff;
+}
+
+.inbox-list-pane {
+    flex: 0 0 300px;
+    border-bottom: 1px solid #d0d0d0;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.inbox-list-pane .inbox-table-container {
+    height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-bottom: none;
+}
+
+.inbox-table-compact {
+    font-size: 12px;
+}
+
+.inbox-table-compact th,
+.inbox-table-compact td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.inbox-table-compact .inbox-col-read {
+    width: 16px;
+}
+
+.inbox-table-compact .inbox-col-number {
+    width: 40px;
+}
+
+.inbox-table-compact .inbox-col-from {
+    width: 140px;
+}
+
+.inbox-table-compact .inbox-col-subject {
+    min-width: 250px;
+}
+
+.inbox-table-compact .inbox-col-date {
+    width: 120px;
+    font-size: 11px;
+}
+
+.inbox-row-selected {
+    background-color: #0066cc !important;
+    color: white;
+}
+
+.inbox-row-selected td {
+    color: white;
+}
+
+.inbox-row-selected .inbox-subject-text {
+    color: white;
+    font-weight: 600;
+}
+
+.inbox-subject-text {
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+.inbox-subject-text:hover {
+    color: #0066cc;
+}
+
+.inbox-content-pane {
+    flex: 1;
+    overflow-y: auto;
+    background: #ffffff;
+    border-top: 1px solid #e0e0e0;
+}
+
+.email-preview {
+    margin: 0;
+    border-bottom: none;
+}
+
+.pinned-indicator {
+    width: 8px;
+    height: 8px;
+    background: #ff6b35;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.inbox-row-pinned {
+    background-color: #fff5f0 !important;
+}
+
+.inbox-row-pinned:hover {
+    background-color: #ffe6d9 !important;
+}
+
+/* Dark mode split view */
+@media (prefers-color-scheme: dark) {
+    .inbox-split-view {
+        background: rgba(10, 22, 39, 0.95);
+    }
+
+    .inbox-list-pane {
+        background: rgba(10, 22, 39, 0.95);
+        border-bottom-color: rgba(62, 96, 143, 0.5);
+    }
+
+    .inbox-content-pane {
+        background: rgba(10, 22, 39, 0.95);
+        border-top-color: rgba(62, 96, 143, 0.5);
+    }
+
+    .inbox-row-selected {
+        background-color: #4a90e2 !important;
+    }
+
+    .inbox-subject-text {
+        color: #d6e2ff;
+    }
+
+    .pinned-indicator {
+        background: #ff8c69;
+    }
+
+    .inbox-row-pinned {
+        background-color: rgba(71, 47, 39, 0.6) !important;
+    }
+
+    .inbox-row-pinned:hover {
+        background-color: rgba(91, 67, 59, 0.8) !important;
+    }
+}
+
+/* Responsive split view */
+@media (max-width: 768px) {
+    .inbox-split-view {
+        max-height: calc(100vh - 150px);
+    }
+
+    .inbox-list-pane {
+        flex: 0 0 250px;
+    }
+
+    .inbox-list-pane .inbox-table-container {
+        height: 250px;
+    }
+
+    .inbox-table-compact .inbox-col-from {
+        width: 100px;
+    }
+
+    .inbox-table-compact .inbox-col-subject {
+        min-width: 180px;
+    }
+
+    .inbox-table-compact .inbox-col-date {
+        width: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .inbox-split-view {
+        max-height: calc(100vh - 120px);
+    }
+
+    .inbox-list-pane {
+        flex: 0 0 200px;
+    }
+
+    .inbox-list-pane .inbox-table-container {
+        height: 200px;
+    }
+
+    .inbox-table-compact {
+        font-size: 11px;
+        min-width: 450px;
+    }
+
+    .inbox-table-compact .inbox-col-from {
+        width: 80px;
+    }
+
+    .inbox-table-compact .inbox-col-subject {
+        min-width: 150px;
+    }
+
+    .inbox-table-compact .inbox-col-date {
+        width: 90px;
+        font-size: 10px;
+    }
+}
+
 /* Footer styling - Mac OS Aqua style */
 footer {
     background: linear-gradient(180deg, #f8f8f8 0%, #e8e8e8 100%);

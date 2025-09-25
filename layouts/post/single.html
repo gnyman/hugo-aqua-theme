@@ -1,42 +1,84 @@
 {{- define "main" }}
-<main>
-    <div class="mail-content">
-        <div class="h-entry">
-            <div class="email-header">
-                <div class="email-header-row">
-                    <span class="email-label">From:</span>
-                    <span class="email-value">{{ .Site.Params.author.name }} &lt;{{ .Site.Params.author.username }}@{{ .Site.BaseURL | replaceRE "^https?://" "" | replaceRE "/$" "" }}&gt;</span>
-                </div>
-                <div class="email-header-row">
-                    <span class="email-label">Date:</span>
-                    <span class="email-value">{{ .Date.Format "Mon, Jan 2, 2006 at 3:04 PM" }}</span>
-                </div>
-                {{ if .Params.categories }}
-                <div class="email-header-row">
-                    <span class="email-label">Categories:</span>
-                    <span class="email-value">
-                        {{ range $index, $category := .Params.categories }}
-                            {{ if $index }}, {{ end }}
-                            <a href="/categories/{{ $category | urlize }}/">{{ $category }}</a>
-                        {{ end }}
-                    </span>
-                </div>
-                {{ end }}
-                <div class="email-header-row">
-                    <span class="email-label">Subject:</span>
-                    <span class="email-value">
-                        <span class="email-subject">
-                            {{ .Title | default "no subject" }}
-                        </span>
-                    </span>
-                </div>
+<div class="mail-content">
+    <div class="inbox-split-view">
+        {{- $allPages := where .Site.Pages.ByDate.Reverse "Type" "post" }}
+        {{- $currentPage := . }}
+
+        <!-- Email List Pane -->
+        <div class="inbox-list-pane">
+            <div class="inbox-table-container">
+                <table class="inbox-table inbox-table-compact">
+                    <thead>
+                        <tr>
+                            <th class="inbox-col-read"></th>
+                            <th class="inbox-col-number">#</th>
+                            <th class="inbox-col-from">From</th>
+                            <th class="inbox-col-subject">Subject</th>
+                            <th class="inbox-col-date">Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{- range $index, $post := first 50 $allPages }}
+                        <tr class="inbox-row h-entry {{ if eq $post.RelPermalink $currentPage.RelPermalink }}inbox-row-selected{{ end }}">
+                            <td class="inbox-col-read">
+                                <a href="{{ $post.RelPermalink }}" class="read-indicator-link" aria-label="Mark as read">
+                                    <div class="read-indicator"></div>
+                                </a>
+                            </td>
+                            <td class="inbox-col-number">{{ add $index 1 }}</td>
+                            <td class="inbox-col-from">{{ $post.Site.Params.author.name }}</td>
+                            <td class="inbox-col-subject">
+                                <a href="{{ $post.RelPermalink }}" class="inbox-subject-text">{{ $post.Title | default "no subject" }}</a>
+                            </td>
+                            <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 3:04 PM" }}</td>
+                        </tr>
+                        {{- end }}
+                    </tbody>
+                </table>
             </div>
-            <div class="email-content">
-                {{ $content := .Content }}
-                {{ $content := replaceRE `<h1[^>]*>.*?</h1>` "" $content }}
-                {{ $content | safeHTML }}
+        </div>
+
+        <!-- Email Content Pane -->
+        <div class="inbox-content-pane">
+            <div class="h-feed">
+                <article class="h-entry email-preview {{ range $index, $category := .Params.categories }}{{ if gt $index 0 }} {{ end }}{{ $category | lower | urlize }}{{ end }}">
+                    <div class="email-header">
+                        <div class="email-header-row">
+                            <span class="email-label">From:</span>
+                            <span class="email-value">{{ .Site.Params.author.name }} &lt;{{ .Site.Params.author.username }}@{{ .Site.BaseURL | replaceRE "^https?://" "" | replaceRE "/$" "" }}&gt;</span>
+                        </div>
+                        <div class="email-header-row">
+                            <span class="email-label">Date:</span>
+                            <span class="email-value">{{ .Date.Format "Mon, Jan 2, 2006 at 3:04 PM" }}</span>
+                        </div>
+                        {{ if .Params.categories }}
+                        <div class="email-header-row">
+                            <span class="email-label">Categories:</span>
+                            <span class="email-value">
+                                {{ range $index, $category := .Params.categories }}
+                                    {{ if $index }}, {{ end }}
+                                    <a href="/categories/{{ $category | urlize }}/">{{ $category }}</a>
+                                {{ end }}
+                            </span>
+                        </div>
+                        {{ end }}
+                        <div class="email-header-row">
+                            <span class="email-label">Subject:</span>
+                            <span class="email-value">
+                                <span class="email-subject">
+                                    {{ .Title | default "no subject" }}
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="email-content">
+                        {{ $content := .Content }}
+                        {{ $content := replaceRE `<h1[^>]*>.*?</h1>` "" $content }}
+                        {{ $content | safeHTML }}
+                    </div>
+                </article>
             </div>
         </div>
     </div>
-</main>
+</div>
 {{- end }}

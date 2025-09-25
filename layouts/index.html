@@ -1,56 +1,93 @@
 {{ define "main" }}
 <div class="mail-content">
-	<div class="h-feed">
-    {{- $allPages := where .Site.Pages.ByDate.Reverse "Type" "post" }}
-    
-    {{- $home_categories := slice }}
-    {{- if .Site.Params.home_category }}
-        {{- range split .Site.Params.home_category "," }}
-            {{- $home_categories = $home_categories | append (trim . " ") }}
+    <div class="inbox-split-view">
+        {{- $allPages := where .Site.Pages.ByDate.Reverse "Type" "post" }}
+
+        {{- $home_categories := slice }}
+        {{- if .Site.Params.home_category }}
+            {{- range split .Site.Params.home_category "," }}
+                {{- $home_categories = $home_categories | append (trim . " ") }}
+            {{- end }}
         {{- end }}
-    {{- end }}
 
-    {{- $pinnedPost := false }}
-    {{- if .Site.Params.pinned_category }}
-        {{- $pinnedCategoryPages := where $allPages "Params.categories" "intersect" (slice .Site.Params.pinned_category) }}
-        {{- $pinnedPost = first 1 $pinnedCategoryPages }}
-    {{- end }}
-
-    {{- $pages := $allPages }}
-    {{- if $home_categories }}
-        {{- $pages = where $allPages "Params.categories" "intersect" $home_categories }}
-    {{- end }}
-
-    {{- $filteredPages := $pages }}
-    {{- if $pinnedPost }}
-        {{- $filteredPages = where $pages "Permalink" "not in" (slice (index $pinnedPost 0).Permalink) }}
-    {{- end }}
-
-    {{- $paginator := .Paginate $filteredPages (index .Site.Params "archive-paginate" | default 20) }}
-
-    {{- if and $pinnedPost (eq .Paginator.PageNumber 1) }}
-        {{- range first 1 $pinnedPost }}
-        <article class="h-entry pinned {{ range $index, $category := .Params.categories }}{{ if gt $index 0 }} {{ end }}{{ $category | lower | urlize }}{{ end }}">
-            <div class="pinned-badge">{{ .Site.Params.pinned_category }}</div>
-            {{- partial "post-content.html" . }}
-        </article>
+        {{- $pinnedPost := false }}
+        {{- if .Site.Params.pinned_category }}
+            {{- $pinnedCategoryPages := where $allPages "Params.categories" "intersect" (slice .Site.Params.pinned_category) }}
+            {{- $pinnedPost = first 1 $pinnedCategoryPages }}
         {{- end }}
-    {{- end }}
 
-    {{- range $paginator.Pages  }}
-    
-    <article class="h-entry {{ range $index, $category := .Params.categories }}{{ if gt $index 0 }} {{ end }}{{ $category | lower | urlize }}{{ end }}">
-        {{- partial "post-content.html" . }}
-    </article>
-    {{- end }}
+        {{- $pages := $allPages }}
+        {{- if $home_categories }}
+            {{- $pages = where $allPages "Params.categories" "intersect" $home_categories }}
+        {{- end }}
 
-    {{- if or ($paginator.HasNext) ($paginator.HasPrev) }}
-    <nav class="main-nav">
-        <ul>
-            <li>{{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">← {{ T "Older" }}</a>{{ end }}</li>
-            <li>{{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">{{ T "Newer" }} →</a>{{ end }}</li>
-        </ul>
-    </nav>
-    {{- end }}
-</main>
+        {{- $filteredPages := $pages }}
+        {{- if $pinnedPost }}
+            {{- $filteredPages = where $pages "Permalink" "not in" (slice (index $pinnedPost 0).Permalink) }}
+        {{- end }}
+
+        <!-- Email List Pane -->
+        <div class="inbox-list-pane">
+            <div class="inbox-table-container">
+                <table class="inbox-table inbox-table-compact">
+                    <thead>
+                        <tr>
+                            <th class="inbox-col-read"></th>
+                            <th class="inbox-col-number">#</th>
+                            <th class="inbox-col-from">From</th>
+                            <th class="inbox-col-subject">Subject</th>
+                            <th class="inbox-col-date">Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{- if and $pinnedPost (eq .Paginator.PageNumber 1) }}
+                            {{- range $index, $post := first 1 $pinnedPost }}
+                            <tr class="inbox-row inbox-row-pinned h-entry" onclick="selectEmail(this, '{{ $post.RelPermalink }}')" data-post-index="pinned">
+                                <td class="inbox-col-read">
+                                    <div class="pinned-indicator"></div>
+                                </td>
+                                <td class="inbox-col-number">📌</td>
+                                <td class="inbox-col-from">{{ $post.Site.Params.author.name }}</td>
+                                <td class="inbox-col-subject">
+                                    <span class="inbox-subject-text">{{ $post.Title | default "no subject" }}</span>
+                                </td>
+                                <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 3:04 PM" }}</td>
+                            </tr>
+                            {{- end }}
+                        {{- end }}
+
+                        {{- range $index, $post := first 50 $filteredPages }}
+                        <tr class="inbox-row h-entry {{ if eq $index 0 }}inbox-row-selected{{ end }}">
+                            <td class="inbox-col-read">
+                                <a href="{{ $post.RelPermalink }}" class="read-indicator-link" aria-label="Mark as read">
+                                    <div class="read-indicator"></div>
+                                </a>
+                            </td>
+                            <td class="inbox-col-number">{{ add $index 1 }}</td>
+                            <td class="inbox-col-from">{{ $post.Site.Params.author.name }}</td>
+                            <td class="inbox-col-subject">
+                                <a href="{{ $post.RelPermalink }}" class="inbox-subject-text">{{ $post.Title | default "no subject" }}</a>
+                            </td>
+                            <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 3:04 PM" }}</td>
+                        </tr>
+                        {{- end }}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Email Content Pane -->
+        <div class="inbox-content-pane">
+            <div class="h-feed">
+                {{- $latestPost := index $filteredPages 0 }}
+                {{- if $latestPost }}
+                <article class="h-entry email-preview {{ range $index, $category := $latestPost.Params.categories }}{{ if gt $index 0 }} {{ end }}{{ $category | lower | urlize }}{{ end }}">
+                    {{- partial "post-content.html" $latestPost }}
+                </article>
+                {{- end }}
+            </div>
+        </div>
+    </div>
+</div>
+
 {{ end }}
