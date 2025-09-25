@@ -1,5 +1,6 @@
 {{ define "main" }}
-<main>
+<div class="mail-content">
+	<div class="h-feed">
     {{- $allPages := where .Site.Pages.ByDate.Reverse "Type" "post" }}
     
     {{- $home_categories := slice }}
@@ -37,6 +38,7 @@
     {{- end }}
 
     {{- range $paginator.Pages  }}
+    
     <article class="h-entry {{ range $index, $category := .Params.categories }}{{ if gt $index 0 }} {{ end }}{{ $category | lower | urlize }}{{ end }}">
         {{- partial "post-content.html" . }}
     </article>

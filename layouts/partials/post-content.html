@@ -1,4 +1,48 @@
 {{- $post := . }}
+<div class="email-header" onclick="window.location.href='{{ .Permalink }}'">
+	<div class="email-header-row">
+		<span class="email-label">From:</span>
+		<span class="email-value">{{ .Site.Params.author.name }} &lt;{{ .Site.Params.author.username }}@{{ .Site.BaseURL | replaceRE "^https?://" "" | replaceRE "/$" "" }}&gt;</span>
+	</div>
+	<div class="email-header-row">
+		<span class="email-label">Date:</span>
+		<span class="email-value">{{ .Date.Format "Mon, Jan 2, 2006 at 3:04 PM" }}</span>
+	</div>
+	{{ if .Params.categories }}
+	<div class="email-header-row">
+		<span class="email-label">Categories:</span>
+		<span class="email-value">
+			{{ range $index, $category := .Params.categories }}
+				{{ if $index }}, {{ end }}
+				<a href="/categories/{{ $category | urlize }}/">{{ $category }}</a>
+			{{ end }}
+		</span>
+	</div>
+	{{ end }}
+	<div class="email-header-row">
+		<span class="email-label">Subject:</span>
+		<span class="email-value">
+			<span class="email-subject">
+				<a href="{{ .Permalink }}">
+					{{ $post.Title | default "no subject" }}
+				</a>
+			</span>
+		</span>
+	</div>
+</div>
+<div class="email-content">
+	{{ if and (in $post.RawContent "<!--more-->") (not $post.Site.Params.show_full_post) }}
+		{{ $summary := $post.Summary }}
+		{{ $summary := replaceRE `<h1[^>]*>.*?</h1>` "" $summary }}
+		<p>{{ $post.Summary | safeHTML }}</p>
+		{{- if $post.Truncated }}
+			<p><a href="{{ $post.Permalink }}" class="u-url">{{ T "Continue reading" }} →</a></p>
+		{{- end }}
+	{{- else }}
+		{{ $post.Content }}
+	{{- end }}
+</div>
+<!--
 {{- if $post.Title }}
 	<h2 class="post-title"><a href="{{ $post.Permalink }}" class="u-url">{{ $post.Title | safeHTML }}</a></h2>
 	<p class="post-date">
@@ -34,3 +78,4 @@
 	</p>
 	{{ $post.Content }}
 {{- end }}
+-->

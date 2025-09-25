@@ -2,13 +2,27 @@
 <html lang="{{ .Site.Language.Lang | default "en" }}">
     {{ partial "head.html" . }}
     <body>
-        {{ partial "header.html" . }}
-        {{ block "main" . }}{{ end }}
-        {{ partial "footer.html" . }}
-        <script defer type="text/javascript" src="{{ "js/menu.js" | relURL }}"></script>
-        <script defer type="text/javascript" src="{{ "js/scroll-to-top.js" | relURL }}"></script>
-        {{- range .Site.Params.plugins_js -}}
-        <script defer type="text/javascript" src="{{ . }}"></script>
-        {{- end -}}
+        <div class="aqua-window">
+            <div class="aqua-title-bar">
+                <div class="traffic-lights">
+                    <div class="traffic-light close"></div>
+                    <div class="traffic-light minimize"></div>
+                    <div class="traffic-light maximize"></div>
+                </div>
+                <div class="window-title">{{ .Site.Title }}</div>
+            </div>
+
+            {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
+
+            <main>
+                {{ block "main" . }}{{ end }}
+            </main>
+
+            {{ partial "footer.html" . }}
+            {{ partial "custom_footer.html" . }}
+            {{- range .Site.Params.plugins_js -}}
+                <script defer type="text/javascript" src="{{ . }}"></script>
+            {{- end -}}
+        </div>
     </body>
 </html>

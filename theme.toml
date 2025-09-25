@@ -1,0 +1,12 @@
+name = "Aqua"
+license = "MIT"
+licenselink = "https://github.com/yourusername/aqua-theme/blob/main/LICENSE"
+description = "A Mac OS X Aqua-inspired Hugo theme with beautiful gradients and classic Mac styling"
+homepage = "https://github.com/yourusername/aqua-theme"
+tags = ["blog", "responsive", "minimal", "aqua", "mac", "osx"]
+features = ["responsive"]
+min_version = "0.41.0"
+
+[author]
+name = "Your Name"
+homepage = "https://yourwebsite.com"

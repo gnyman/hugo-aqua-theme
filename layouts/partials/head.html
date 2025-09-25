@@ -4,9 +4,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
   <meta name="view-transition" content="same-origin" />
   <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else if .Title }}{{ trim (.Title | plainify) " " }} | {{ .Site.Title }}{{ else }}{{ delimit (split (.Summary | plainify) " " | first 5) " " }} … | {{ .Site.Title }}{{ end }}{{ end }}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
   <meta property="og:title" content="{{ or .Title .Site.Title | truncate 55 | plainify }}">
   <meta name="twitter:title" content="{{ or .Title .Site.Title | plainify }}">
   <meta name="twitter:card" content="summary">
@@ -33,8 +30,8 @@
   <meta name="fediverse:creator" content="{{ $creator }}" />
   {{- end }}
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="author" href="humans.txt" />
-  <link href="{{ "css/main.css" | relURL }}?{{ .Site.Params.theme_seconds }}" rel="preload stylesheet" as="style">
+  {{ $css := resources.Get "css/main.css" | fingerprint "md5" }}
+  <link href="{{ $css.RelPermalink }}" rel="preload stylesheet" as="style">
   {{- if .Site.Params.masonry_layout }}
   <link href="{{ "css/photos-masonry.css" | relURL }}?{{ .Site.Params.theme_seconds }}"rel="preload stylesheet" as="style">
   {{- else }}
