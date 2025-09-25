@@ -1,10 +1,42 @@
 {{ define "main" }}
 <main>
-  <article>
-    {{- if .Title }}
-    <h1 class="page-title">{{ .Title | safeHTML }}</h1>
-    {{- end }}
-    {{ .Content }}
-  </article>
+    <div class="mail-content">
+        <div class="h-entry">
+            <div class="email-header">
+                <div class="email-header-row">
+                    <span class="email-label">From:</span>
+                    <span class="email-value">{{ .Site.Params.author.name }} &lt;{{ .Site.Params.author.username }}@{{ .Site.BaseURL | replaceRE "^https?://" "" | replaceRE "/$" "" }}&gt;</span>
+                </div>
+                <div class="email-header-row">
+                    <span class="email-label">Date:</span>
+                    <span class="email-value">{{ .Date.Format "Mon, Jan 2, 2006 at 3:04 PM" }}</span>
+                </div>
+                {{ if .Params.categories }}
+                <div class="email-header-row">
+                    <span class="email-label">Categories:</span>
+                    <span class="email-value">
+                        {{ range $index, $category := .Params.categories }}
+                            {{ if $index }}, {{ end }}
+                            <a href="/categories/{{ $category | urlize }}/">{{ $category }}</a>
+                        {{ end }}
+                    </span>
+                </div>
+                {{ end }}
+                <div class="email-header-row">
+                    <span class="email-label">Subject:</span>
+                    <span class="email-value">
+                        <span class="email-subject">
+                            {{ .Title | default "no subject" }}
+                        </span>
+                    </span>
+                </div>
+            </div>
+            <div class="email-content">
+                {{ $content := .Content }}
+                {{ $content := replaceRE `<h1[^>]*>.*?</h1>` "" $content }}
+                {{ $content | safeHTML }}
+            </div>
+        </div>
+    </div>
 </main>
 {{ end }}

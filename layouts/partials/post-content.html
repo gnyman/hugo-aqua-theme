@@ -1,5 +1,5 @@
 {{- $post := . }}
-<div class="email-header" onclick="window.location.href='{{ .Permalink }}'">
+<div class="email-header" onclick="window.location.href='{{ .RelPermalink }}'">
 	<div class="email-header-row">
 		<span class="email-label">From:</span>
 		<span class="email-value">{{ .Site.Params.author.name }} &lt;{{ .Site.Params.author.username }}@{{ .Site.BaseURL | replaceRE "^https?://" "" | replaceRE "/$" "" }}&gt;</span>
@@ -23,7 +23,7 @@
 		<span class="email-label">Subject:</span>
 		<span class="email-value">
 			<span class="email-subject">
-				<a href="{{ .Permalink }}">
+				<a href="{{ .RelPermalink }}">
 					{{ $post.Title | default "no subject" }}
 				</a>
 			</span>
@@ -36,7 +36,7 @@
 		{{ $summary := replaceRE `<h1[^>]*>.*?</h1>` "" $summary }}
 		<p>{{ $post.Summary | safeHTML }}</p>
 		{{- if $post.Truncated }}
-			<p><a href="{{ $post.Permalink }}" class="u-url">{{ T "Continue reading" }} →</a></p>
+			<p><a href="{{ $post.RelPermalink }}" class="u-url">{{ T "Continue reading" }} →</a></p>
 		{{- end }}
 	{{- else }}
 		{{ $post.Content }}
@@ -44,7 +44,7 @@
 </div>
 <!--
 {{- if $post.Title }}
-	<h2 class="post-title"><a href="{{ $post.Permalink }}" class="u-url">{{ $post.Title | safeHTML }}</a></h2>
+	<h2 class="post-title"><a href="{{ $post.RelPermalink }}" class="u-url">{{ $post.Title | safeHTML }}</a></h2>
 	<p class="post-date">
 		<time class="dt-published" datetime="{{ $post.Date.Format "2006-01-02 15:04:05 -0700" }}">
 			{{- if $post.Site.Params.use_short_date }}{{ $post.Date | time.Format ":date_short" }}{{- else }}{{ $post.Date | time.Format ":date_full" }}{{- end }}{{- if $post.Site.Params.show_read_time }}&nbsp;<span class="sep">&bull;</span>&nbsp;{{ $post.ReadingTime }}&nbsp;{{ T "min read" }}{{- end }}
@@ -54,12 +54,12 @@
 	{{ $post.Content }}
 	{{- else }}
 	<p>{{ $post.Summary | safeHTML }}</p>
-	<p><a href="{{ $post.Permalink }}" class="u-url">{{ T "Continue reading" }} →</a></p>
+	<p><a href="{{ $post.RelPermalink }}" class="u-url">{{ T "Continue reading" }} →</a></p>
 	{{- end }}
 {{- else if in $post.RawContent "<!--more-->"}}
 	<p class="post-date btm-margin">
 		<time class="dt-published" datetime="{{ $post.Date.Format "2006-01-02 15:04:05 -0700" }}">
-			<a href="{{ $post.Permalink }}" class="u-url">{{- if $post.Site.Params.use_short_date }}{{ $post.Date | time.Format ":date_short" }}{{- else }}{{ $post.Date | time.Format ":date_full" }}{{- end }} →</a>
+			<a href="{{ $post.RelPermalink }}" class="u-url">{{- if $post.Site.Params.use_short_date }}{{ $post.Date | time.Format ":date_short" }}{{- else }}{{ $post.Date | time.Format ":date_full" }}{{- end }} →</a>
 		</time>
 	</p>
 	{{- if $post.Site.Params.show_full_post }}
@@ -67,13 +67,13 @@
 	{{- else }}
 	<p>{{ $post.Summary | safeHTML }}</p>
 	{{- if $post.Truncated }}
-	<p><a href="{{ $post.Permalink }}" class="u-url">{{ T "Continue reading" }} →</a></p>
+	<p><a href="{{ $post.RelPermalink }}" class="u-url">{{ T "Continue reading" }} →</a></p>
 	{{- end }}
 	{{- end }}
 {{- else }}
 	<p class="post-date btm-margin">
 		<time class="dt-published" datetime="{{ $post.Date.Format "2006-01-02 15:04:05 -0700" }}">
-			<a href="{{ $post.Permalink }}" class="u-url">{{- if $post.Site.Params.use_short_date }}{{ $post.Date | time.Format ":date_short" }}{{- else }}{{ $post.Date | time.Format ":date_full" }}{{- end }} →</a>
+			<a href="{{ $post.RelPermalink }}" class="u-url">{{- if $post.Site.Params.use_short_date }}{{ $post.Date | time.Format ":date_short" }}{{- else }}{{ $post.Date | time.Format ":date_full" }}{{- end }} →</a>
 		</time>
 	</p>
 	{{ $post.Content }}

@@ -1,5 +1,12 @@
 <header class="mail-toolbar">
     <div class="toolbar-buttons">
+        {{ if not .IsHome }}
+        <a class="toolbar-btn" aria-label="Back to Home" href="{{ "/" | relURL }}" title="Back to Home">
+            <div class="btn-icon back-icon"></div>
+            <span>Home</span>
+        </a>
+        {{ end }}
+
         <a class="toolbar-btn" aria-label="Reply" href="mailto:{{ .Site.Params.author.username }}@{{ .Site.BaseURL | replaceRE "^https?://" "" | replaceRE "/$" "" }}" title="Reply">
             <div class="btn-icon reply-icon"></div>
             <span>Reply</span>

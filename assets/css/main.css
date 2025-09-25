@@ -796,7 +796,7 @@ a:focus,
 /* Blockquote styling */
 blockquote {
     margin: 24px 0;
-    padding: 20px 24px;
+    padding: 29px 24px;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 243, 255, 0.85) 100%);
     border-radius: 10px;
     border: 1px solid rgba(126, 180, 221, 0.6);
@@ -1493,6 +1493,289 @@ img + em {
 .back-button:active {
     background: linear-gradient(180deg, #c0e0ff 0%, #a0d0ff 100%);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Inbox Table Styles - Classic Mac OS Mail.app */
+.inbox-view {
+    background: #ffffff;
+}
+
+.inbox-intro {
+    padding: 12px 20px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #d0d0d0;
+    font-size: 14px;
+    color: #666;
+}
+
+.inbox-table-container {
+    overflow-x: auto;
+    border-bottom: 1px solid #d0d0d0;
+}
+
+.inbox-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+.inbox-table thead {
+    background: linear-gradient(180deg, #f8f8f8 0%, #e8e8e8 100%);
+    border-bottom: 1px solid #c0c0c0;
+}
+
+.inbox-table th {
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-right: 1px solid #d0d0d0;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.inbox-table th:last-child {
+    border-right: none;
+}
+
+.inbox-col-read {
+    width: 20px;
+    text-align: center;
+}
+
+
+.inbox-row {
+    border-bottom: 1px solid #e8e8e8;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.inbox-row:hover {
+    background-color: #e6f3ff;
+}
+
+.inbox-row:active {
+    background-color: #cce7ff;
+}
+
+.inbox-table td {
+    padding: 6px 12px;
+    border-right: 1px solid #f0f0f0;
+    vertical-align: middle;
+    color: #333;
+}
+
+.inbox-table td:last-child {
+    border-right: none;
+}
+
+.read-indicator-link {
+    display: block;
+    text-decoration: none;
+    padding: 4px;
+    border-radius: 50%;
+    transition: opacity 0.2s ease;
+}
+
+.read-indicator-link:visited .read-indicator {
+    opacity: 0;
+}
+
+.read-indicator {
+    width: 8px;
+    height: 8px;
+    background: #4a90e2;
+    border-radius: 50%;
+    margin: 0 auto;
+    transition: opacity 0.2s ease;
+}
+
+
+.inbox-subject-link {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.inbox-subject-link:hover {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+.inbox-nav {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f5f5;
+    border-top: 1px solid #d0d0d0;
+    font-size: 13px;
+}
+
+.inbox-nav-btn {
+    padding: 4px 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #e8e8e8 100%);
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    color: #333;
+    text-decoration: none;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.inbox-nav-btn:hover {
+    background: linear-gradient(180deg, #e8f2ff 0%, #d6e9ff 100%);
+    border-color: #4a90e2;
+    color: #0066cc;
+}
+
+.inbox-nav-info {
+    color: #666;
+    font-size: 12px;
+}
+
+/* Dark mode inbox styles */
+@media (prefers-color-scheme: dark) {
+    .inbox-view {
+        background: rgba(10, 22, 39, 0.95);
+    }
+
+    .inbox-intro {
+        background: rgba(22, 41, 70, 0.9);
+        border-bottom-color: rgba(62, 96, 143, 0.5);
+        color: #cbd8f6;
+    }
+
+    .inbox-table {
+        background: rgba(10, 22, 39, 0.95);
+    }
+
+    .inbox-table thead {
+        background: linear-gradient(180deg, #1a3358 0%, #152a4a 100%);
+        border-bottom-color: rgba(122, 168, 240, 0.3);
+    }
+
+    .inbox-table th {
+        color: #d5e6ff;
+        border-right-color: rgba(62, 96, 143, 0.5);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .inbox-row {
+        border-bottom-color: rgba(71, 107, 157, 0.3);
+    }
+
+    .inbox-row:hover {
+        background-color: rgba(33, 53, 84, 0.6);
+    }
+
+    .inbox-row:active {
+        background-color: rgba(43, 63, 94, 0.8);
+    }
+
+    .inbox-table td {
+        border-right-color: rgba(62, 96, 143, 0.3);
+        color: #d6e2ff;
+    }
+
+    .read-indicator {
+        background: #82b4ff;
+    }
+
+    .read-indicator-link:visited .read-indicator {
+        opacity: 0;
+    }
+
+    .inbox-subject-link {
+        color: #e3ecff;
+    }
+
+    .inbox-subject-link:hover {
+        color: #9fc0ff;
+    }
+
+    .inbox-nav {
+        background: rgba(22, 41, 70, 0.9);
+        border-top-color: rgba(62, 96, 143, 0.5);
+    }
+
+    .inbox-nav-btn {
+        background: linear-gradient(180deg, #29436c 0%, #1e3152 100%);
+        border-color: rgba(113, 156, 222, 0.5);
+        color: #eaf2ff;
+    }
+
+    .inbox-nav-btn:hover {
+        background: linear-gradient(180deg, #335c8f 0%, #254a76 100%);
+        border-color: rgba(150, 192, 255, 0.65);
+        color: #f6fbff;
+    }
+
+    .inbox-nav-info {
+        color: #9fbaf1;
+    }
+}
+
+/* Responsive inbox styles */
+@media (max-width: 768px) {
+    .inbox-table-container {
+        overflow-x: scroll;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .inbox-table {
+        min-width: 600px;
+    }
+
+    .inbox-col-from {
+        width: 120px;
+    }
+
+    .inbox-col-subject {
+        min-width: 200px;
+    }
+
+    .inbox-col-date {
+        width: 110px;
+    }
+
+    .inbox-nav {
+        padding: 8px 12px;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .inbox-nav-info {
+        order: -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .inbox-table {
+        min-width: 500px;
+        font-size: 12px;
+    }
+
+    .inbox-table th,
+    .inbox-table td {
+        padding: 4px 8px;
+    }
+
+    .inbox-col-from {
+        width: 100px;
+    }
+
+    .inbox-col-subject {
+        min-width: 180px;
+    }
+
+    .inbox-col-date {
+        width: 100px;
+        font-size: 11px;
+    }
 }
 
 /* Print styles */

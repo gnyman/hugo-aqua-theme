@@ -1,50 +1,56 @@
 {{ define "main" }}
-<main>
-    <h1 class="page-title">{{ .Title | safeHTML }}</h1>
-    {{- with .Content }}
-    <div class="microblog-category-intro">{{ . | safeHTML }}</div>
-    {{- end }}
-    {{- $paginator := .Paginate (where .Pages.ByDate.Reverse "Type" "post") (index .Site.Params "archive-paginate" | default 30) }}
-    {{- range $paginator.Pages  }}
-    <article class="{{ range $index, $category := .Params.categories }}{{ if gt $index 0 }} {{ end }}{{ $category | lower | urlize }}{{ end }}">
-        {{- if isset .Params "categories" }}
-        {{- range $index, $category := .Params.categories }}
-            {{- $href := printf "/categories/%s" (urlize $category) | absURL }}
-            {{- if gt $index 0 }}{{ end }}
+<div class="mail-content">
+    <div class="inbox-view">
+        {{- with .Content }}
+        <div class="inbox-intro">
+            {{ . | safeHTML }}
+        </div>
         {{- end }}
+
+        {{- $paginator := .Paginate (where .Pages.ByDate.Reverse "Type" "post") (index .Site.Params "archive-paginate" | default 50) }}
+
+        <div class="inbox-table-container">
+            <table class="inbox-table">
+                <thead>
+                    <tr>
+                        <th class="inbox-col-read"></th>
+                        <th class="inbox-col-number">#</th>
+                        <th class="inbox-col-from">From</th>
+                        <th class="inbox-col-subject">Subject</th>
+                        <th class="inbox-col-date">Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{- range $index, $post := $paginator.Pages }}
+                    <tr class="inbox-row h-entry" onclick="window.location.href='{{ $post.RelPermalink }}'">
+                        <td class="inbox-col-read">
+                            <a href="{{ $post.RelPermalink }}" class="read-indicator-link" aria-label="Mark as read">
+                                <div class="read-indicator"></div>
+                            </a>
+                        </td>
+                        <td class="inbox-col-number">{{ add $index 1 }}</td>
+                        <td class="inbox-col-from">{{ $post.Site.Params.author.name }}</td>
+                        <td class="inbox-col-subject">
+                            <a href="{{ $post.RelPermalink }}" class="inbox-subject-link">
+                                {{ $post.Title | default "no subject" }}
+                            </a>
+                        </td>
+                        <td class="inbox-col-date">
+                            {{ $post.Date.Format "Jan 2, 2006 3:04 PM" }}
+                        </td>
+                    </tr>
+                    {{- end }}
+                </tbody>
+            </table>
+        </div>
+
+        {{- if or ($paginator.HasNext) ($paginator.HasPrev) }}
+        <nav class="inbox-nav">
+            {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}" class="inbox-nav-btn">← Newer</a>{{ end }}
+            <span class="inbox-nav-info">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+            {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}" class="inbox-nav-btn">Older →</a>{{ end }}
+        </nav>
         {{- end }}
-        {{- if .Title }}
-            <h2 class="post-title"><a href="{{ .Permalink }}">{{ .Title | safeHTML }}</a></h2>
-            <p class="post-date">{{- if .Site.Params.use_short_date }}{{ .Date | time.Format ":date_short" }}{{- else }}{{ .Date | time.Format ":date_full" }}{{- end }}{{- if .Site.Params.show_read_time }}&nbsp;<span class="sep">&bull;</span>&nbsp;{{ .ReadingTime }}&nbsp;{{ T "min read" }}{{- end }}</p>
-            {{- if or (.Site.Params.show_full_post) (.Site.Params.category_full_post) }}
-            {{ .Content }}
-            {{- else }}
-            <p>{{ .Summary | safeHTML }}</p>
-            <p><a href="{{ .Permalink }}">{{ T "Continue reading" }} →</a></p>
-            {{- end }}
-        {{- else if in .RawContent "<!--more-->" }}
-            <p class="post-date btm-margin"><a href="{{ .Permalink }}">{{- if .Site.Params.use_short_date }}{{ .Date | time.Format ":date_short" }}{{- else }}{{ .Date | time.Format ":date_full" }}{{- end }} →</a></p>
-            {{- if .Site.Params.show_full_post }}
-            {{ .Content }}
-            {{- else }}
-            <p>{{ .Summary | safeHTML }}</p>
-            {{- if .Truncated }}
-            <p><a href="{{ .Permalink }}">{{ T "Continue reading" }} →</a></p>
-            {{- end }}
-            {{- end }}
-        {{- else }}
-            <p class="post-date btm-margin"><a href="{{ .Permalink }}">{{- if .Site.Params.use_short_date }}{{ .Date | time.Format ":date_short" }}{{- else }}{{ .Date | time.Format ":date_full" }}{{- end }} →</a></p>
-            {{ .Content }}
-        {{- end }}
-    </article>
-    {{- end }}
-    {{- if or ( $paginator.HasNext ) ( $paginator.HasPrev ) }}
-    <nav class="main-nav">
-        <ul>
-            <li>{{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">← {{ T "Older" }}</a>{{ end }}</li>
-            <li>{{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">{{ T "Newer" }} →</a>{{ end }}</li> 
-        </ul>
-    </nav>
-    {{- end }}
-</main>
+    </div>
+</div>
 {{ end }}

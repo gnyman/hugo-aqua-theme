@@ -9,7 +9,19 @@
                     <div class="traffic-light minimize"></div>
                     <div class="traffic-light maximize"></div>
                 </div>
-                <div class="window-title">{{ .Site.Title }}</div>
+                <div class="window-title">
+                    {{- if .IsHome -}}
+                        INBOX - {{ .Site.Title }}
+                    {{- else if eq .Kind "taxonomy" -}}
+                        {{ strings.ToUpper .Title }} - {{ .Site.Title }}
+                    {{- else if eq .Kind "section" -}}
+                        {{ strings.ToUpper .Title }} - {{ .Site.Title }}
+                    {{- else if and .Title (not .IsPage) -}}
+                        {{ strings.ToUpper .Title }} - {{ .Site.Title }}
+                    {{- else -}}
+                        {{ .Site.Title }}
+                    {{- end -}}
+                </div>
             </div>
 
             {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
