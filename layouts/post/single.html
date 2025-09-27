@@ -19,16 +19,14 @@
                     </thead>
                     <tbody>
                         {{- range $index, $post := first 50 $allPages }}
-                        <tr class="inbox-row h-entry {{ if eq $post.RelPermalink $currentPage.RelPermalink }}inbox-row-selected{{ end }}">
+                        <tr class="inbox-row h-entry {{ if eq $post.RelPermalink $currentPage.RelPermalink }}inbox-row-selected{{ end }}" onclick="window.location.href='{{ $post.RelPermalink }}'">
                             <td class="inbox-col-read">
-                                <a href="{{ $post.RelPermalink }}" class="read-indicator-link" aria-label="Mark as read">
-                                    <div class="read-indicator"></div>
-                                </a>
+                                <a href="{{ $post.RelPermalink }}" class="read-indicator" onclick="event.stopPropagation();" aria-label="Mark as read"></a>
                             </td>
                             <td class="inbox-col-number">{{ add $index 1 }}</td>
                             <td class="inbox-col-from">{{ $post.Site.Params.author.name }}</td>
                             <td class="inbox-col-subject">
-                                <a href="{{ $post.RelPermalink }}" class="inbox-subject-text">{{ $post.Title | default "no subject" }}</a>
+                                <a href="{{ $post.RelPermalink }}" class="inbox-subject-text" onclick="event.stopPropagation();">{{ $post.Title | default "no subject" }}</a>
                             </td>
                             <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 3:04 PM" }}</td>
                         </tr>

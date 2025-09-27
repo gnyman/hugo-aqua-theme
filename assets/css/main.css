@@ -1572,25 +1572,20 @@ img + em {
     border-right: none;
 }
 
-.read-indicator-link {
-    display: block;
-    text-decoration: none;
-    padding: 4px;
-    border-radius: 50%;
-    transition: opacity 0.2s ease;
-}
-
-.read-indicator-link:visited .read-indicator {
-    opacity: 0;
-}
 
 .read-indicator {
+    display: block;
     width: 8px;
     height: 8px;
     background: #4a90e2;
     border-radius: 50%;
     margin: 0 auto;
-    transition: opacity 0.2s ease;
+    text-decoration: none;
+    opacity: 1;
+}
+
+.read-indicator:visited {
+    background-color: #ffffff;
 }
 
 
@@ -1685,9 +1680,10 @@ img + em {
         background: #82b4ff;
     }
 
-    .read-indicator-link:visited .read-indicator {
-        opacity: 0;
+    .read-indicator:visited {
+        background-color: rgba(10, 22, 39, 0.95);
     }
+
 
     .inbox-subject-link {
         color: #e3ecff;
@@ -1849,15 +1845,10 @@ img + em {
 .inbox-subject-text {
     color: #333;
     font-weight: 500;
-    cursor: pointer;
     text-decoration: none;
-    display: block;
     transition: color 0.2s ease;
 }
 
-.inbox-subject-text:hover {
-    color: #0066cc;
-}
 
 .inbox-content-pane {
     flex: 1;
