@@ -1774,12 +1774,10 @@ img + em {
     }
 }
 
-/* Split View Layout for Index Page - Mail.app style */
+/* Split View Layout for Index Page - Web-friendly style */
 .inbox-split-view {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    max-height: calc(100vh - 200px);
     background: #ffffff;
 }
 
@@ -1851,8 +1849,6 @@ img + em {
 
 
 .inbox-content-pane {
-    flex: 1;
-    overflow-y: auto;
     background: #ffffff;
     border-top: 1px solid #e0e0e0;
 }
@@ -1917,10 +1913,6 @@ img + em {
 
 /* Responsive split view */
 @media (max-width: 768px) {
-    .inbox-split-view {
-        max-height: calc(100vh - 150px);
-    }
-
     .inbox-list-pane {
         flex: 0 0 250px;
     }
@@ -1943,10 +1935,6 @@ img + em {
 }
 
 @media (max-width: 480px) {
-    .inbox-split-view {
-        max-height: calc(100vh - 120px);
-    }
-
     .inbox-list-pane {
         flex: 0 0 200px;
     }
