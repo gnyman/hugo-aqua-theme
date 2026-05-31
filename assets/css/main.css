@@ -1674,7 +1674,7 @@ img + em {
     }
 
     .inbox-col-date {
-        width: 110px;
+        width: 130px;
     }
 
     .inbox-nav {
@@ -1761,7 +1761,7 @@ img + em {
 }
 
 .inbox-table-compact .inbox-col-date {
-    width: 120px;
+    width: 130px;
     font-size: 11px;
 }
 
