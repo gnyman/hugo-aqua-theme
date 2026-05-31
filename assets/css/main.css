@@ -261,113 +261,35 @@ body {
 .btn-icon {
     width: 16px;
     height: 16px;
-    background-size: 16px 16px;
-    background-repeat: no-repeat;
-    background-position: center;
     position: relative;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-/* Reply Icon - Arrow pointing left */
+.home-icon,
 .reply-icon {
-    background: linear-gradient(45deg, transparent 40%, #4a90e2 40%, #4a90e2 60%, transparent 60%);
-    position: relative;
+    color: #4a90e2;
 }
 
-.reply-icon::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 6px;
-    width: 0;
-    height: 0;
-    border-right: 4px solid #4a90e2;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
-}
-
-/* Reply All Icon - Double arrow */
 .reply-all-icon {
-    background: linear-gradient(45deg, transparent 35%, #e67e22 35%, #e67e22 40%, transparent 40%),
-                linear-gradient(45deg, transparent 50%, #e67e22 50%, #e67e22 55%, transparent 55%);
-    position: relative;
+    color: #e67e22;
 }
 
-.reply-all-icon::before {
-    content: '';
-    position: absolute;
-    left: 1px;
-    top: 6px;
-    width: 0;
-    height: 0;
-    border-right: 3px solid #e67e22;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
-}
-
-.reply-all-icon::after {
-    content: '';
-    position: absolute;
-    left: 3px;
-    top: 6px;
-    width: 0;
-    height: 0;
-    border-right: 3px solid #e67e22;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
-}
-
-/* Forward Icon - Arrow pointing right */
 .forward-icon {
-    background: linear-gradient(-45deg, transparent 40%, #27ae60 40%, #27ae60 60%, transparent 60%);
-    position: relative;
+    color: #27ae60;
 }
 
-.forward-icon::before {
-    content: '';
-    position: absolute;
-    right: 2px;
-    top: 6px;
-    width: 0;
-    height: 0;
-    border-left: 4px solid #27ae60;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
-}
-
-/* RSS Icon - Radio waves */
 .rss-icon {
-    background: radial-gradient(circle at 3px 13px, #f39c12 0px, #f39c12 2px, transparent 2px),
-                radial-gradient(circle at 3px 13px, transparent 4px, #f39c12 4px, #f39c12 5px, transparent 5px),
-                radial-gradient(circle at 3px 13px, transparent 7px, #f39c12 7px, #f39c12 8px, transparent 8px);
+    color: #f39c12;
 }
 
-.rss-icon::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    bottom: 2px;
-    width: 2px;
-    height: 2px;
-    background: #f39c12;
-    border-radius: 50%;
-}
-
-/* Back Icon - Arrow pointing left */
-.back-icon {
-    background: linear-gradient(90deg, transparent 40%, #4a90e2 40%, #4a90e2 60%, transparent 60%);
-    position: relative;
-}
-
-.back-icon::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 6px;
-    width: 0;
-    height: 0;
-    border-right: 4px solid #4a90e2;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
+.rss-icon circle {
+    fill: currentColor;
+    stroke: none;
 }
 
 /* Main container - inside Aqua window */
