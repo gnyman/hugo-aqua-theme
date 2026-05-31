@@ -51,7 +51,7 @@
                                 <td class="inbox-col-subject">
                                     <span class="inbox-subject-text">{{ $post.Title | default "no subject" }}</span>
                                 </td>
-                                <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 3:04 PM" }}</td>
+                                <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 15:04" }}</td>
                             </tr>
                             {{- end }}
                         {{- end }}
@@ -66,7 +66,7 @@
                             <td class="inbox-col-subject">
                                 <a href="{{ $post.RelPermalink }}" class="inbox-subject-text" onclick="event.stopPropagation();">{{ $post.Title | default "no subject" }}</a>
                             </td>
-                            <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 3:04 PM" }}</td>
+                            <td class="inbox-col-date">{{ $post.Date.Format "Jan 2, 2006 15:04" }}</td>
                         </tr>
                         {{- end }}
                     </tbody>
