@@ -73,6 +73,16 @@
                         {{ $content := .Content }}
                         {{ $content := replaceRE `<h1[^>]*>.*?</h1>` "" $content }}
                         {{ $content | safeHTML }}
+
+                        <aside id="share-fallback" aria-labelledby="share-fallback-title">
+                            <h2 class="share-fallback__title" id="share-fallback-title">Forward this post</h2>
+                            <p class="share-fallback__body">Copy this link to share the post:</p>
+                            <p class="share-fallback__link"><code id="share-fallback-url">{{ .Permalink }}</code></p>
+                            <p class="share-fallback__actions">
+                                <button class="share-fallback__copy" type="button" data-copy-target="share-fallback-url">Copy</button>
+                                <a class="share-fallback__close" href="{{ .RelPermalink }}">Close</a>
+                            </p>
+                        </aside>
                     </div>
                 </article>
             </div>
@@ -80,4 +90,5 @@
     </div>
 </div>
 <script defer src="{{ "js/inbox-current.js" | relURL }}"></script>
+<script defer src="{{ "js/copy-link.js" | relURL }}"></script>
 {{- end }}

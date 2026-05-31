@@ -142,13 +142,16 @@ body {
 }
 
 .traffic-light {
+    appearance: none;
     width: 12px;
     height: 12px;
+    padding: 0;
     border-radius: 50%;
     border: 1px solid rgba(0, 0, 0, 0.2);
     position: relative;
     cursor: pointer;
     transition: all 0.2s ease;
+    font: inherit;
 }
 
 .traffic-light::before {
@@ -177,6 +180,11 @@ body {
 .traffic-light:hover {
     transform: scale(1.1);
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.traffic-light:focus-visible {
+    outline: 2px solid rgba(102, 153, 255, 0.7);
+    outline-offset: 2px;
 }
 
 /* Window title */
@@ -788,6 +796,7 @@ blockquote > *:last-child {
     text-align: right;
 }
 
+.share-fallback__copy,
 .share-fallback__close {
     display: inline-block;
     padding: 4px 14px;
@@ -802,6 +811,12 @@ blockquote > *:last-child {
         0 3px 10px rgba(60, 70, 90, 0.18);
 }
 
+.share-fallback__copy {
+    cursor: pointer;
+    font: inherit;
+}
+
+.share-fallback__copy:hover,
 .share-fallback__close:hover {
     color: #1f2a38;
 }
@@ -1310,6 +1325,7 @@ img + em {
         color: #d5e3ff;
     }
 
+    .share-fallback__copy,
     .share-fallback__close {
         background: linear-gradient(180deg, #2b3d58 0%, #1d2b42 100%);
         border-color: rgba(120, 150, 201, 0.5);
@@ -1319,6 +1335,7 @@ img + em {
             0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
+    .share-fallback__copy:hover,
     .share-fallback__close:hover {
         color: #f3f7ff;
     }

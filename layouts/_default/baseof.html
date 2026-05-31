@@ -5,9 +5,9 @@
         <div class="aqua-window">
             <div class="aqua-title-bar">
                 <div class="traffic-lights">
-                    <div class="traffic-light close"></div>
-                    <div class="traffic-light minimize"></div>
-                    <div class="traffic-light maximize"></div>
+                    <button class="traffic-light close" type="button" data-traffic-message="stop!" aria-label="Stop"></button>
+                    <button class="traffic-light minimize" type="button" data-traffic-message="wait for it..." aria-label="Wait"></button>
+                    <button class="traffic-light maximize" type="button" data-traffic-message="green, go!" aria-label="Go"></button>
                 </div>
                 <div class="window-title">
                     {{- if .IsHome -}}
@@ -32,6 +32,7 @@
 
             {{ partial "footer.html" . }}
             {{ partial "custom_footer.html" . }}
+            <script defer src="{{ "js/traffic-lights.js" | relURL }}"></script>
             {{- range .Site.Params.plugins_js -}}
                 <script defer type="text/javascript" src="{{ . }}"></script>
             {{- end -}}
