@@ -1445,6 +1445,9 @@ img + em {
 .inbox-table thead {
     background: linear-gradient(180deg, #f8f8f8 0%, #e8e8e8 100%);
     border-bottom: 1px solid #c0c0c0;
+    position: sticky;
+    top: 0;
+    z-index: 2;
 }
 
 .inbox-table th {
@@ -1454,9 +1457,6 @@ img + em {
     color: #333;
     border-right: 1px solid #d0d0d0;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
-    position: sticky;
-    top: 0;
-    z-index: 1;
 }
 
 .inbox-table th:last-child {
